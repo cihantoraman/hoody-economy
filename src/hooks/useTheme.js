@@ -52,6 +52,7 @@ export const useTheme = () => {
   useEffect(() => {
     if (!embedded) return undefined;
     const onMessage = (event) => {
+      if (event.source !== window.parent || window.parent === window) return;
       const next = event.data && event.data.theme;
       if (event.data && event.data.type === 'hoody:theme' && (next === 'light' || next === 'dark')) {
         setTheme(next);
